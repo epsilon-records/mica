@@ -157,6 +157,13 @@ public:
 
 protected:
     float uiScale() const { return (float)getWidth() / W; }
+    // Mouse events arrive in real window pixels, while the drawing is stretched to fill the
+    // real window. On Windows with display scaling above 100% DPF can leave the widget size
+    // (getWidth) out of step with the window until the first resize, so dividing by uiScale()
+    // made clicks land in the wrong place. Map through the real window size instead; when the
+    // two sizes agree this gives exactly the same result as before.
+    float mouseX(double px) const { const uint ww = getWindow().getWidth(); return ww > 0 ? (float)(px * W / ww) : (float)(px / uiScale()); }
+    float mouseY(double py) const { const uint wh = getWindow().getHeight(); return wh > 0 ? (float)(py * H / wh) : (float)(py / uiScale()); }
 
     // ---- values -------------------------------------------------------------
     void setValue(uint32_t p, float v) {
@@ -1393,7 +1400,7 @@ protected:
     void setSolo(int b) { soloing = b >= 0; char s[24]; snprintf(s, sizeof s, "solo:%d", b); setState("cmd", s); repaint(); }
 
     bool onMouse(const MouseEvent& ev) override {
-        const float s = uiScale(), x = ev.pos.getX() / s, y = ev.pos.getY() / s;
+        const float x = mouseX(ev.pos.getX()), y = mouseY(ev.pos.getY());
         if (saving) return true;
         if (ev.press) { flashMsg.clear(); tips.press(); }
         if (help.open) { if (ev.press && ev.button == 1) { help.click(x, y, gTipsOn); repaint(); } return true; }
@@ -1546,7 +1553,7 @@ protected:
     }
 
     bool onMotion(const MotionEvent& ev) override {
-        const float s = uiScale(), x = ev.pos.getX() / s, y = ev.pos.getY() / s;
+        const float x = mouseX(ev.pos.getX()), y = mouseY(ev.pos.getY());
         if (saving) return true;
         if (help.open) { if (help.motion(x, y)) repaint(); return true; }
         if (active >= 0) {
@@ -1612,7 +1619,7 @@ protected:
     }
 
     bool onScroll(const ScrollEvent& ev) override {
-        const float s = uiScale(), sx = ev.pos.getX() / s, sy = ev.pos.getY() / s;
+        const float sx = mouseX(ev.pos.getX()), sy = mouseY(ev.pos.getY());
         if (menuOpen || saving || help.open) return true;
         if (presetBarHit(sx, sy) >= 0) { step(ev.delta.getY() > 0 ? -1 : 1); return true; }
         const float dir = ev.delta.getY() > 0 ? 1.f : -1.f;
