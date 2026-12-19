@@ -11,3 +11,4 @@ tests/bench
 tests/features2
 tests/compat
 tests/*.log
+tests/recovery

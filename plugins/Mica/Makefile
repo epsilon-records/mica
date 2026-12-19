@@ -9,6 +9,10 @@ ifeq ($(WINDOWS),true)
 EXTRA_UI_LIBS += -lshell32
 endif
 
+# DPF builds with -ffast-math, which lets the compiler drop isnan/isfinite checks. The engine needs them to
+# recover from a bad input sample, so keep the rest of fast-math but honour NaN and infinity.
+override CXXFLAGS += -fno-finite-math-only
+
 include ../../dpf/Makefile.plugins.mk
 
 TARGETS += vst3 vst2 clap au
