@@ -11,7 +11,7 @@ endif
 
 # DPF builds with -ffast-math, which lets the compiler drop isnan/isfinite checks. The engine needs them to
 # recover from a bad input sample, so keep the rest of fast-math but honour NaN and infinity.
-CXXFLAGS += -fno-finite-math-only
+override CXXFLAGS += -fno-finite-math-only
 
 include ../../dpf/Makefile.plugins.mk
 
