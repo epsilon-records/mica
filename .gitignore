@@ -4,6 +4,7 @@ bin/
 build/
 dist/
 *.o
+tests/alloc
 tests/features
 tests/fuzz
 tests/presets
@@ -11,4 +12,3 @@ tests/bench
 tests/features2
 tests/compat
 tests/*.log
-tests/alloc
