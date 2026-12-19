@@ -268,6 +268,9 @@ public:
         for (int c = 0; c < 2; ++c) { natConv[c].init(natB, natK); natIn[c].assign(natB, 0.f); natOut[c].assign(natB, 0.f); }
         natFft.init(natK); natBuf.assign(natK, cpx(0, 0)); natSpec[0].assign(natK / 2 + 1, cpx(0, 0)); natSpec[1].assign(natK / 2 + 1, cpx(0, 0)); natH.assign(natK, 0.f);
         spectral.init(sr);
+        // allocate the linear-phase buffers at their largest size here: process() calls setupLinear() when the mode or
+        // quality changes, and must not allocate
+        linQ = 2; setupLinear(false);
         reset();
     }
     void reset() {
