@@ -7,7 +7,7 @@
 // Clean / Gentle / Warm character, auto gain, gain scale, phase invert, band solo, analyser feeds.
 // Clean-room implementation from public, generic techniques (Zavalishin/Simper trapezoidal SVF, Butterworth and
 // RBJ-style analog prototypes, frequency-sampling FIR design, partitioned convolution, STFT overlap-add).
-// No third-party product code, assets or disassembly were used. License: MITNC-1.0 (see LICENSE).
+// No third-party product code, assets or disassembly were used. License: MIT (see LICENSE).
 
 #pragma once
 #include "common/Convolver.hpp"

@@ -1,4 +1,4 @@
-// Mica — plugin entry point. License: MITNC-1.0.
+// Mica — plugin entry point. License: MIT.
 #include "MicaPlugin.hpp"
 
 START_NAMESPACE_DISTRHO
