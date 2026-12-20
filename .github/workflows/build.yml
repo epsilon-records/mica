@@ -90,7 +90,7 @@ jobs:
           cp -R bin/*.vst3 bin/*.component bin/*.clap dist/macos-universal/ 2>/dev/null || true
           [ -e bin/Mica.vst ] && cp -R bin/Mica.vst dist/macos-universal/
           cp docs/Mica-Manual.html dist/macos-universal/
-          cd dist && ditto -c -k --keepParent macos-universal Mica-macos-universal.zip
+          python3 .github/archive.py Mica macos-universal
       - uses: actions/upload-artifact@v4
         with:
           name: Mica-macos-universal
@@ -109,7 +109,7 @@ jobs:
       - run: make -C plugins/Mica -j3 WINDOWS=true CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++
       - run: |
           mkdir -p dist/windows-x64 && cp -R bin/Mica.vst3 bin/Mica.clap bin/Mica-vst.dll docs/Mica-Manual.html dist/windows-x64/
-          cd dist && zip -r Mica-windows-x64.zip windows-x64
+          python3 .github/archive.py Mica windows-x64
       - uses: actions/upload-artifact@v4
         with:
           name: Mica-windows-x64
@@ -128,7 +128,7 @@ jobs:
       - run: make -C plugins/Mica -j3
       - run: |
           mkdir -p dist/linux-x64 && cp -R bin/Mica.vst3 bin/Mica.clap bin/Mica-vst.so docs/Mica-Manual.html dist/linux-x64/
-          cd dist && zip -r Mica-linux-x64.zip linux-x64
+          python3 .github/archive.py Mica linux-x64
       - uses: actions/upload-artifact@v4
         with:
           name: Mica-linux-x64
