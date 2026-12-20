@@ -1,4 +1,4 @@
-// Mica — hover tips and the in-plugin help pages. License: MIT.
+// Mica — hover tips and the in-plugin help pages. License: MITNC-1.0.
 #pragma once
 #include "MicaEngine.hpp"
 #include "common/UiKit.hpp"
