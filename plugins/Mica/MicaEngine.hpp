@@ -268,6 +268,9 @@ public:
         for (int c = 0; c < 2; ++c) { natConv[c].init(natB, natK); natIn[c].assign(natB, 0.f); natOut[c].assign(natB, 0.f); }
         natFft.init(natK); natBuf.assign(natK, cpx(0, 0)); natSpec[0].assign(natK / 2 + 1, cpx(0, 0)); natSpec[1].assign(natK / 2 + 1, cpx(0, 0)); natH.assign(natK, 0.f);
         spectral.init(sr);
+        // allocate the linear-phase buffers at their largest size here: process() calls setupLinear() when the mode or
+        // quality changes, and must not allocate
+        linQ = 2; setupLinear(false);
         reset();
     }
     void reset() {
@@ -318,6 +321,9 @@ public:
     float spectralBinHz(int k) const { return (float)k * fs / (float)spectral.latency(); }
     float autoGain() const { return autoDb; }
 
+    // a NaN or infinite sample would stay in the filters, delays and followers for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, float* outL, float* outR, uint32_t n) { process(inL, inR, nullptr, nullptr, outL, outR, n); }
     void process(const float* inL, const float* inR, const float* scL, const float* scR, float* outL, float* outR, uint32_t n) {
         const int wantMode = clampi((int)(p[kProcMode] + 0.5f), 0, kNumProcModes - 1);
@@ -340,8 +346,8 @@ public:
 
         for (uint32_t i = 0; i < n; ++i) {
             if (--ctl <= 0) { ctl = kCtl; controlUpdate(); }
-            float a = inL[i], b = inR[i];
-            float sa = scL ? scL[i] : 0.f, sb = scR ? scR[i] : 0.f;
+            float a = cleanIn(inL[i]), b = cleanIn(inR[i]);
+            float sa = scL ? cleanIn(scL[i]) : 0.f, sb = scR ? cleanIn(scR[i]) : 0.f;
             pkI[0] = std::max(pkI[0], std::fabs(a)); pkI[1] = std::max(pkI[1], std::fabs(b));
             const uint32_t wi = w & (kAnaSize - 1);
             anaPre[wi] = 0.5f * (a + b); anaSc[wi] = 0.5f * (sa + sb);
