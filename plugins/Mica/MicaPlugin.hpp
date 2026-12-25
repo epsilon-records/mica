@@ -1,5 +1,5 @@
 // Mica — DPF plugin wrapper: parameters, programs, sidechain, MIDI learn (including the active band), solo,
-// latency, analyser access for the UI. License: MIT.
+// latency, analyser access for the UI. License: MITNC-1.0.
 // Declared in a header so the UI can reach the analyser ring through DPF's direct access.
 #pragma once
 #include "DistrhoPlugin.hpp"
@@ -30,7 +30,7 @@ protected:
     }
     const char* getMaker() const override { return "Epsilon Audio"; }
     const char* getHomePage() const override { return "https://epsilonrecords.com"; }
-    const char* getLicense() const override { return "MIT"; }
+    const char* getLicense() const override { return "LicenseRef-MITNC-1.0"; }
     uint32_t getVersion() const override { return d_version(2, 1, 0); }
 
     void initAudioPort(bool input, uint32_t index, AudioPort& port) override {

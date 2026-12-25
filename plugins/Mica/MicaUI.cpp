@@ -1,4 +1,4 @@
-// Mica — custom vector UI (DPF/NanoVG). Original design. License: MIT.
+// Mica — custom vector UI (DPF/NanoVG). Original design. License: MITNC-1.0.
 #include "DistrhoUI.hpp"
 #include "MicaPlugin.hpp"
 #include "ResizeHandle.hpp"
