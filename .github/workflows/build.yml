@@ -20,6 +20,15 @@ jobs:
             ./tests/$t > tests/$t.log || { tail -40 tests/$t.log | sed 's/^/::error::/'; exit 1; }
             tail -2 tests/$t.log
           done
+      - name: Release-flag tests (fuzz and NaN recovery, built with the plugin's optimisation flags)
+        run: |
+          set -e
+          cd tests
+          for t in fuzz recovery; do
+            g++ -std=c++17 -O3 -ffast-math -fno-finite-math-only -I../plugins/Mica -o $t $t.cpp
+            ./$t > $t.log || { tail -40 $t.log | sed 's/^/::error::/'; exit 1; }
+            tail -2 $t.log
+          done
 
   macos:
     runs-on: macos-15
