@@ -546,4 +546,4 @@ Mica 2.0 is the same plugin, version 2.0, with the same IDs:
 
 ---
 
-Mica is source-available under the GPL-3.0-or-later license.
+Mica is free software under the GPL-3.0-or-later license.
