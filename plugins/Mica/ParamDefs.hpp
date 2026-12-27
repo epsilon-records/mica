@@ -1,4 +1,4 @@
-// Parameter metadata shared by the DSP wrapper and the UI. License: MITNC-1.0.
+// Parameter metadata shared by the DSP wrapper and the UI. License: GPL-3.0-or-later.
 #pragma once
 #include "MicaEngine.hpp"
 #include <cstdio>
